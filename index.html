@@ -13,35 +13,63 @@
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #a8e6cf;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating animals background */
+        .bg-animals {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .bg-animal {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.35;
+            animation: floatAnimal 12s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimal {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-18px) rotate(5deg); }
+            50% { transform: translateY(-8px) rotate(-3deg); }
+            75% { transform: translateY(-22px) rotate(4deg); }
         }
 
         .container {
             background: white;
-            border-radius: 24px;
-            padding: 32px 24px;
+            border-radius: 28px;
+            padding: 28px 22px;
             width: 100%;
-            max-width: 420px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            position: relative;
+            z-index: 1;
+            border: 3px solid #ffe0b2;
         }
 
         h1 {
             text-align: center;
-            color: #333;
-            font-size: 1.8rem;
-            margin-bottom: 8px;
+            color: #5d4037;
+            font-size: 1.7rem;
+            margin-bottom: 6px;
         }
 
         .subtitle {
             text-align: center;
-            color: #888;
+            color: #a1887f;
             font-size: 0.95rem;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         /* Start screen */
@@ -49,31 +77,29 @@
             text-align: center;
         }
 
-        #start-screen .emoji {
-            font-size: 4rem;
-            margin-bottom: 16px;
+        .start-animals {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            letter-spacing: 8px;
         }
 
         .btn {
             display: inline-block;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #ff9800, #ff5722);
             color: white;
             border: none;
-            padding: 16px 48px;
-            font-size: 1.2rem;
-            font-weight: 600;
+            padding: 16px 52px;
+            font-size: 1.25rem;
+            font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
             transition: transform 0.15s, box-shadow 0.15s;
             -webkit-tap-highlight-color: transparent;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.35);
         }
 
         .btn:active {
-            transform: scale(0.96);
-        }
-
-        .btn:hover {
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            transform: scale(0.95);
         }
 
         /* Game screen */
@@ -81,89 +107,98 @@
             display: none;
         }
 
+        .game-animal {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 8px;
+            transition: opacity 0.3s;
+        }
+
         .progress-bar {
             width: 100%;
-            height: 8px;
-            background: #e9ecef;
-            border-radius: 4px;
-            margin-bottom: 24px;
+            height: 10px;
+            background: #fff3e0;
+            border-radius: 5px;
+            margin-bottom: 18px;
             overflow: hidden;
+            border: 1px solid #ffe0b2;
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            border-radius: 4px;
+            background: linear-gradient(90deg, #ffcc02, #ff9800);
+            border-radius: 5px;
             transition: width 0.4s ease;
         }
 
         .question-counter {
             text-align: center;
-            color: #888;
+            color: #a1887f;
             font-size: 0.9rem;
-            margin-bottom: 16px;
+            margin-bottom: 10px;
         }
 
         .question {
             text-align: center;
             font-size: 2.8rem;
-            font-weight: 700;
-            color: #333;
-            margin-bottom: 24px;
+            font-weight: 800;
+            color: #4e342e;
+            margin-bottom: 18px;
             letter-spacing: 2px;
+        }
+
+        .input-wrapper {
+            position: relative;
         }
 
         .answer-input {
             width: 100%;
             text-align: center;
-            font-size: 2rem;
-            font-weight: 600;
-            padding: 14px;
-            border: 3px solid #e0e0e0;
-            border-radius: 16px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            padding: 12px;
+            border: 3px dashed #ffe0b2;
+            border-radius: 18px;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, background 0.2s;
+            background: #fffde7;
+            color: #4e342e;
             -webkit-appearance: none;
             appearance: none;
         }
 
         .answer-input:focus {
-            border-color: #667eea;
+            border-color: #ffb300;
+            border-style: solid;
+            background: #fff8e1;
         }
 
         .answer-input.correct {
-            border-color: #2ecc71;
-            background-color: #f0fff4;
+            border-color: #66bb6a;
+            border-style: solid;
+            background: #e8f5e9;
         }
 
         .answer-input.wrong {
-            border-color: #e74c3c;
-            background-color: #fff5f5;
+            border-color: #ef5350;
+            border-style: solid;
+            background: #ffebee;
         }
 
         .feedback {
             text-align: center;
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-top: 12px;
-            min-height: 28px;
-            transition: opacity 0.2s;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-top: 14px;
+            min-height: 32px;
         }
 
         .feedback.correct {
-            color: #2ecc71;
+            color: #43a047;
         }
 
         .feedback.wrong {
-            color: #e74c3c;
-        }
-
-        .btn-next {
-            display: none;
-            width: 100%;
-            margin-top: 16px;
-            padding: 14px;
-            font-size: 1.1rem;
+            color: #e53935;
         }
 
         /* Result screen */
@@ -172,114 +207,166 @@
             text-align: center;
         }
 
-        .result-emoji {
-            font-size: 4rem;
-            margin-bottom: 8px;
+        .result-animals {
+            font-size: 2.5rem;
+            margin-bottom: 6px;
+            letter-spacing: 6px;
         }
 
         .result-score {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #333;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #4e342e;
             margin-bottom: 4px;
         }
 
         .result-text {
             font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 24px;
+            color: #8d6e63;
+            margin-bottom: 20px;
+            font-weight: 600;
         }
 
         .result-details {
             text-align: left;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .result-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 16px;
-            border-radius: 12px;
-            margin-bottom: 6px;
-            font-size: 1.05rem;
+            padding: 9px 14px;
+            border-radius: 14px;
+            margin-bottom: 5px;
+            font-size: 1rem;
         }
 
         .result-item.correct {
-            background: #f0fff4;
-            color: #2ecc71;
+            background: #e8f5e9;
+            color: #43a047;
         }
 
         .result-item.wrong {
-            background: #fff5f5;
-            color: #e74c3c;
+            background: #ffebee;
+            color: #e53935;
         }
 
         .result-item .example {
-            color: #333;
-            font-weight: 500;
+            color: #4e342e;
+            font-weight: 600;
         }
 
         .result-item .user-answer {
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .btn-restart {
             width: 100%;
             padding: 14px;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
+        }
+
+        /* Confetti burst for correct answers */
+        .burst {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.6rem;
+            animation: burstUp 0.7s ease-out forwards;
+            z-index: 10;
+        }
+
+        @keyframes burstUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-60px) scale(1.4); }
         }
     </style>
 </head>
 <body>
+    <!-- Floating background animals -->
+    <div class="bg-animals" id="bg-animals"></div>
+
     <div class="container">
         <!-- Start Screen -->
         <div id="start-screen">
-            <div class="emoji">✖️</div>
+            <div class="start-animals">🐶🐱🐰🦊</div>
             <h1>Malá násobilka</h1>
             <p class="subtitle">10 příkladů z násobilky 1–10</p>
             <br>
-            <button class="btn" onclick="startGame()">Začít!</button>
+            <button class="btn" onclick="startGame()">Začít! 🚀</button>
         </div>
 
         <!-- Game Screen -->
         <div id="game-screen">
+            <div class="game-animal" id="game-animal"></div>
             <div class="progress-bar">
                 <div class="progress-fill" id="progress-fill"></div>
             </div>
             <div class="question-counter" id="question-counter"></div>
             <div class="question" id="question"></div>
-            <input
-                type="number"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                class="answer-input"
-                id="answer-input"
-                autocomplete="off"
-                placeholder="?"
-            >
+            <div class="input-wrapper" id="input-wrapper">
+                <input
+                    type="number"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    class="answer-input"
+                    id="answer-input"
+                    autocomplete="off"
+                    placeholder="?"
+                >
+            </div>
             <div class="feedback" id="feedback"></div>
-            <button class="btn btn-next" id="btn-next" onclick="nextQuestion()">
-                Další
-            </button>
         </div>
 
         <!-- Result Screen -->
         <div id="result-screen">
-            <div class="result-emoji" id="result-emoji"></div>
+            <div class="result-animals" id="result-animals"></div>
             <div class="result-score" id="result-score"></div>
             <div class="result-text" id="result-text"></div>
             <div class="result-details" id="result-details"></div>
-            <button class="btn btn-restart" onclick="startGame()">Hrát znovu</button>
+            <button class="btn btn-restart" onclick="startGame()">Hrát znovu! 🔄</button>
         </div>
     </div>
 
     <script>
         const TOTAL_QUESTIONS = 10;
+        const AUTO_NEXT_DELAY = 1000; // ms before auto-advancing
+
+        const ANIMALS = [
+            '🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐸',
+            '🦁','🐯','🐮','🐷','🐵','🦄','🐝','🐢',
+            '🦋','🐬','🐘','🦒','🐧','🦉','🐳','🦜'
+        ];
+
+        const CORRECT_EMOJIS = ['⭐','🌟','✨','💫','🎉','🥳','👏','💚'];
+        const WRONG_EMOJIS = ['💪','📖','🤔','😊'];
 
         let questions = [];
         let currentIndex = 0;
         let answered = false;
+        let autoNextTimer = null;
+
+        // Fill background with floating animals
+        function initBackground() {
+            const bg = document.getElementById('bg-animals');
+            const pool = ['🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐸','🦁','🐯','🐮','🐷','🐵','🦄','🐝','🐢','🦋','🐬','🐘','🦒','🐧','🦉','🐳','🦜','🌻','🌈','🍀'];
+            for (let i = 0; i < 18; i++) {
+                const span = document.createElement('span');
+                span.className = 'bg-animal';
+                span.textContent = pool[Math.floor(Math.random() * pool.length)];
+                span.style.left = Math.random() * 92 + '%';
+                span.style.top = Math.random() * 92 + '%';
+                span.style.animationDelay = (Math.random() * 8) + 's';
+                span.style.animationDuration = (10 + Math.random() * 8) + 's';
+                span.style.fontSize = (1.8 + Math.random() * 1.5) + 'rem';
+                bg.appendChild(span);
+            }
+        }
+        initBackground();
+
+        function randomAnimal() {
+            return ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
+        }
 
         function generateQuestions() {
             const qs = [];
@@ -287,9 +374,14 @@
                 const a = Math.floor(Math.random() * 10) + 1;
                 const b = Math.floor(Math.random() * 10) + 1;
                 const key = `${a}x${b}`;
-                // avoid duplicate pairs
                 if (!qs.some(q => q.key === key)) {
-                    qs.push({ a, b, key, correctAnswer: a * b, userAnswer: null, isCorrect: false });
+                    qs.push({
+                        a, b, key,
+                        correctAnswer: a * b,
+                        userAnswer: null,
+                        isCorrect: false,
+                        animal: randomAnimal()
+                    });
                 }
             }
             return qs;
@@ -302,7 +394,15 @@
             document.getElementById(id).style.display = 'block';
         }
 
+        function focusInput() {
+            const input = document.getElementById('answer-input');
+            if (input && !input.disabled) {
+                input.focus();
+            }
+        }
+
         function startGame() {
+            if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
             questions = generateQuestions();
             currentIndex = 0;
             showScreen('game-screen');
@@ -312,6 +412,8 @@
         function showQuestion() {
             answered = false;
             const q = questions[currentIndex];
+
+            document.getElementById('game-animal').textContent = q.animal;
             document.getElementById('question-counter').textContent =
                 `Příklad ${currentIndex + 1} z ${TOTAL_QUESTIONS}`;
             document.getElementById('question').textContent = `${q.a} × ${q.b} = ?`;
@@ -322,11 +424,23 @@
             input.value = '';
             input.className = 'answer-input';
             input.disabled = false;
-            input.focus();
 
             document.getElementById('feedback').textContent = '';
             document.getElementById('feedback').className = 'feedback';
-            document.getElementById('btn-next').style.display = 'none';
+
+            // Always keep cursor in the input
+            setTimeout(focusInput, 50);
+        }
+
+        function spawnBurst(emoji) {
+            const wrapper = document.getElementById('input-wrapper');
+            const span = document.createElement('span');
+            span.className = 'burst';
+            span.textContent = emoji;
+            span.style.left = (20 + Math.random() * 60) + '%';
+            span.style.top = '-10px';
+            wrapper.appendChild(span);
+            setTimeout(() => span.remove(), 800);
         }
 
         function checkAnswer() {
@@ -347,40 +461,44 @@
 
             if (q.isCorrect) {
                 input.className = 'answer-input correct';
-                feedback.textContent = 'Správně!';
+                const ce = CORRECT_EMOJIS[Math.floor(Math.random() * CORRECT_EMOJIS.length)];
+                feedback.textContent = `${ce} Správně!`;
                 feedback.className = 'feedback correct';
+                // burst a few emojis
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => spawnBurst(CORRECT_EMOJIS[Math.floor(Math.random() * CORRECT_EMOJIS.length)]), i * 120);
+                }
             } else {
                 input.className = 'answer-input wrong';
-                feedback.textContent = `Špatně — správně je ${q.correctAnswer}`;
+                const we = WRONG_EMOJIS[Math.floor(Math.random() * WRONG_EMOJIS.length)];
+                feedback.textContent = `${we} Špatně — správně je ${q.correctAnswer}`;
                 feedback.className = 'feedback wrong';
             }
 
-            const btn = document.getElementById('btn-next');
-            btn.textContent = currentIndex < TOTAL_QUESTIONS - 1 ? 'Další' : 'Výsledky';
-            btn.style.display = 'block';
-        }
-
-        function nextQuestion() {
-            currentIndex++;
-            if (currentIndex < TOTAL_QUESTIONS) {
-                showQuestion();
-            } else {
-                showResults();
-            }
+            // Auto-advance to next question
+            const delay = q.isCorrect ? AUTO_NEXT_DELAY : AUTO_NEXT_DELAY + 500;
+            autoNextTimer = setTimeout(() => {
+                currentIndex++;
+                if (currentIndex < TOTAL_QUESTIONS) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            }, delay);
         }
 
         function showResults() {
             const correctCount = questions.filter(q => q.isCorrect).length;
             const pct = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
 
-            let emoji, text;
-            if (pct === 100) { emoji = '🏆'; text = 'Perfektní! Jsi šampion!'; }
-            else if (pct >= 80) { emoji = '🌟'; text = 'Výborně! Skoro bezchybně!'; }
-            else if (pct >= 60) { emoji = '👍'; text = 'Dobrá práce, ale ještě trénuj!'; }
-            else if (pct >= 40) { emoji = '💪'; text = 'Nevzdávej to, příště to bude lepší!'; }
-            else { emoji = '📚'; text = 'Potřebuješ víc procvičovat!'; }
+            let animals, text;
+            if (pct === 100)      { animals = '🏆🦁🌟'; text = 'Perfektní! Jsi šampion!'; }
+            else if (pct >= 80)   { animals = '🌟🦊👏'; text = 'Výborně! Skoro bezchybně!'; }
+            else if (pct >= 60)   { animals = '🐻👍🍀'; text = 'Dobrá práce, ale ještě trénuj!'; }
+            else if (pct >= 40)   { animals = '🐰💪📖'; text = 'Nevzdávej to, příště to bude lepší!'; }
+            else                  { animals = '🐢📚🌈'; text = 'Potřebuješ víc procvičovat!'; }
 
-            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-animals').textContent = animals;
             document.getElementById('result-score').textContent = `${correctCount} / ${TOTAL_QUESTIONS}`;
             document.getElementById('result-text').textContent = text;
 
@@ -401,16 +519,22 @@
             showScreen('result-screen');
         }
 
-        // Handle Enter key to submit answer or go next
+        // Enter = submit answer (auto-advances, no second press needed)
         document.getElementById('answer-input').addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 if (!answered) {
                     checkAnswer();
-                } else {
-                    nextQuestion();
                 }
             }
+        });
+
+        // Keep cursor always in the input field
+        document.addEventListener('click', function() {
+            focusInput();
+        });
+        document.addEventListener('touchstart', function() {
+            focusInput();
         });
     </script>
 </body>
