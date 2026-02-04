@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Malá násobilka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        /* Start screen */
+        #start-screen {
+            text-align: center;
+        }
+
+        #start-screen .emoji {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Game screen */
+        #game-screen {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .question-counter {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .question {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+        }
+
+        .answer-input {
+            width: 100%;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            padding: 14px;
+            border: 3px solid #e0e0e0;
+            border-radius: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .answer-input:focus {
+            border-color: #667eea;
+        }
+
+        .answer-input.correct {
+            border-color: #2ecc71;
+            background-color: #f0fff4;
+        }
+
+        .answer-input.wrong {
+            border-color: #e74c3c;
+            background-color: #fff5f5;
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 12px;
+            min-height: 28px;
+            transition: opacity 0.2s;
+        }
+
+        .feedback.correct {
+            color: #2ecc71;
+        }
+
+        .feedback.wrong {
+            color: #e74c3c;
+        }
+
+        .btn-next {
+            display: none;
+            width: 100%;
+            margin-top: 16px;
+            padding: 14px;
+            font-size: 1.1rem;
+        }
+
+        /* Result screen */
+        #result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .result-emoji {
+            font-size: 4rem;
+            margin-bottom: 8px;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .result-text {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .result-details {
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .result-item.correct {
+            background: #f0fff4;
+            color: #2ecc71;
+        }
+
+        .result-item.wrong {
+            background: #fff5f5;
+            color: #e74c3c;
+        }
+
+        .result-item .example {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .result-item .user-answer {
+            font-weight: 600;
+        }
+
+        .btn-restart {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <div class="emoji">✖️</div>
+            <h1>Malá násobilka</h1>
+            <p class="subtitle">10 příkladů z násobilky 1–10</p>
+            <br>
+            <button class="btn" onclick="startGame()">Začít!</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="question-counter" id="question-counter"></div>
+            <div class="question" id="question"></div>
+            <input
+                type="number"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                class="answer-input"
+                id="answer-input"
+                autocomplete="off"
+                placeholder="?"
+            >
+            <div class="feedback" id="feedback"></div>
+            <button class="btn btn-next" id="btn-next" onclick="nextQuestion()">
+                Další
+            </button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen">
+            <div class="result-emoji" id="result-emoji"></div>
+            <div class="result-score" id="result-score"></div>
+            <div class="result-text" id="result-text"></div>
+            <div class="result-details" id="result-details"></div>
+            <button class="btn btn-restart" onclick="startGame()">Hrát znovu</button>
+        </div>
+    </div>
+
+    <script>
+        const TOTAL_QUESTIONS = 10;
+
+        let questions = [];
+        let currentIndex = 0;
+        let answered = false;
+
+        function generateQuestions() {
+            const qs = [];
+            while (qs.length < TOTAL_QUESTIONS) {
+                const a = Math.floor(Math.random() * 10) + 1;
+                const b = Math.floor(Math.random() * 10) + 1;
+                const key = `${a}x${b}`;
+                // avoid duplicate pairs
+                if (!qs.some(q => q.key === key)) {
+                    qs.push({ a, b, key, correctAnswer: a * b, userAnswer: null, isCorrect: false });
+                }
+            }
+            return qs;
+        }
+
+        function showScreen(id) {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function startGame() {
+            questions = generateQuestions();
+            currentIndex = 0;
+            showScreen('game-screen');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const q = questions[currentIndex];
+            document.getElementById('question-counter').textContent =
+                `Příklad ${currentIndex + 1} z ${TOTAL_QUESTIONS}`;
+            document.getElementById('question').textContent = `${q.a} × ${q.b} = ?`;
+            document.getElementById('progress-fill').style.width =
+                `${(currentIndex / TOTAL_QUESTIONS) * 100}%`;
+
+            const input = document.getElementById('answer-input');
+            input.value = '';
+            input.className = 'answer-input';
+            input.disabled = false;
+            input.focus();
+
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('btn-next').style.display = 'none';
+        }
+
+        function checkAnswer() {
+            if (answered) return;
+
+            const input = document.getElementById('answer-input');
+            const value = input.value.trim();
+            if (value === '') return;
+
+            answered = true;
+            const userAnswer = parseInt(value, 10);
+            const q = questions[currentIndex];
+            q.userAnswer = userAnswer;
+            q.isCorrect = userAnswer === q.correctAnswer;
+
+            input.disabled = true;
+            const feedback = document.getElementById('feedback');
+
+            if (q.isCorrect) {
+                input.className = 'answer-input correct';
+                feedback.textContent = 'Správně!';
+                feedback.className = 'feedback correct';
+            } else {
+                input.className = 'answer-input wrong';
+                feedback.textContent = `Špatně — správně je ${q.correctAnswer}`;
+                feedback.className = 'feedback wrong';
+            }
+
+            const btn = document.getElementById('btn-next');
+            btn.textContent = currentIndex < TOTAL_QUESTIONS - 1 ? 'Další' : 'Výsledky';
+            btn.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < TOTAL_QUESTIONS) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const correctCount = questions.filter(q => q.isCorrect).length;
+            const pct = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
+
+            let emoji, text;
+            if (pct === 100) { emoji = '🏆'; text = 'Perfektní! Jsi šampion!'; }
+            else if (pct >= 80) { emoji = '🌟'; text = 'Výborně! Skoro bezchybně!'; }
+            else if (pct >= 60) { emoji = '👍'; text = 'Dobrá práce, ale ještě trénuj!'; }
+            else if (pct >= 40) { emoji = '💪'; text = 'Nevzdávej to, příště to bude lepší!'; }
+            else { emoji = '📚'; text = 'Potřebuješ víc procvičovat!'; }
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-score').textContent = `${correctCount} / ${TOTAL_QUESTIONS}`;
+            document.getElementById('result-text').textContent = text;
+
+            const details = document.getElementById('result-details');
+            details.innerHTML = '';
+            questions.forEach(q => {
+                const div = document.createElement('div');
+                div.className = `result-item ${q.isCorrect ? 'correct' : 'wrong'}`;
+                const icon = q.isCorrect ? '✓' : '✗';
+                div.innerHTML = `
+                    <span class="example">${q.a} × ${q.b} = ${q.correctAnswer}</span>
+                    <span class="user-answer">${icon} ${q.isCorrect ? '' : '(tvoje: ' + q.userAnswer + ')'}</span>
+                `;
+                details.appendChild(div);
+            });
+
+            document.getElementById('progress-fill').style.width = '100%';
+            showScreen('result-screen');
+        }
+
+        // Handle Enter key to submit answer or go next
+        document.getElementById('answer-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (!answered) {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
