@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Malá násobilka</title>
+    <title>Počítání pro děti</title>
     <style>
         * {
             margin: 0;
@@ -290,8 +290,8 @@
         <!-- Start Screen -->
         <div id="start-screen">
             <div class="start-animals">🐶🐱🐰🦊</div>
-            <h1>Malá násobilka</h1>
-            <p class="subtitle">10 příkladů z násobilky 1–10</p>
+            <h1>Počítání pro děti</h1>
+            <p class="subtitle">5 příkladů: +, −, ×</p>
             <br>
             <button class="btn" onclick="startGame()">Začít! 🚀</button>
         </div>
@@ -329,7 +329,7 @@
     </div>
 
     <script>
-        const TOTAL_QUESTIONS = 10;
+        const TOTAL_QUESTIONS = 5;
         const AUTO_NEXT_DELAY = 1000; // ms before auto-advancing
 
         const ANIMALS = [
@@ -371,13 +371,38 @@
         function generateQuestions() {
             const qs = [];
             while (qs.length < TOTAL_QUESTIONS) {
-                const a = Math.floor(Math.random() * 10) + 1;
-                const b = Math.floor(Math.random() * 10) + 1;
-                const key = `${a}x${b}`;
+                // Náhodně vyber typ: 0 = násobení, 1 = sčítání, 2 = odčítání
+                const type = Math.floor(Math.random() * 3);
+                let a, b, correctAnswer, display, key;
+
+                if (type === 0) {
+                    // Násobení (malá násobilka 1-10)
+                    a = Math.floor(Math.random() * 10) + 1;
+                    b = Math.floor(Math.random() * 10) + 1;
+                    correctAnswer = a * b;
+                    display = `${a} × ${b}`;
+                    key = `mul_${a}x${b}`;
+                } else if (type === 1) {
+                    // Sčítání do 10
+                    a = Math.floor(Math.random() * 10) + 1;
+                    b = Math.floor(Math.random() * (10 - a + 1));
+                    correctAnswer = a + b;
+                    display = `${a} + ${b}`;
+                    key = `add_${a}+${b}`;
+                } else {
+                    // Odčítání do 10 (výsledek >= 0)
+                    a = Math.floor(Math.random() * 10) + 1;
+                    b = Math.floor(Math.random() * (a + 1));
+                    correctAnswer = a - b;
+                    display = `${a} − ${b}`;
+                    key = `sub_${a}-${b}`;
+                }
+
                 if (!qs.some(q => q.key === key)) {
                     qs.push({
-                        a, b, key,
-                        correctAnswer: a * b,
+                        display,
+                        key,
+                        correctAnswer,
                         userAnswer: null,
                         isCorrect: false,
                         animal: randomAnimal()
@@ -416,7 +441,7 @@
             document.getElementById('game-animal').textContent = q.animal;
             document.getElementById('question-counter').textContent =
                 `Příklad ${currentIndex + 1} z ${TOTAL_QUESTIONS}`;
-            document.getElementById('question').textContent = `${q.a} × ${q.b} = ?`;
+            document.getElementById('question').textContent = `${q.display} = ?`;
             document.getElementById('progress-fill').style.width =
                 `${(currentIndex / TOTAL_QUESTIONS) * 100}%`;
 
@@ -509,7 +534,7 @@
                 div.className = `result-item ${q.isCorrect ? 'correct' : 'wrong'}`;
                 const icon = q.isCorrect ? '✓' : '✗';
                 div.innerHTML = `
-                    <span class="example">${q.a} × ${q.b} = ${q.correctAnswer}</span>
+                    <span class="example">${q.display} = ${q.correctAnswer}</span>
                     <span class="user-answer">${icon} ${q.isCorrect ? '' : '(tvoje: ' + q.userAnswer + ')'}</span>
                 `;
                 details.appendChild(div);
